@@ -85,7 +85,7 @@
 
 O **Aloya** é um aplicativo de acompanhamento menstrual e autoconhecimento. Foi pensado para pessoas que menstruam, independentemente da identidade de gênero, e para pessoas de confiança que elas convidem para sua Rede de Apoio.
 
-O objetivo é reunir datas da menstruação, anotações do dia a dia, estimativas das fases do ciclo e a rotina de anticoncepcionais em um só lugar.
+O objetivo é reunir datas da menstruação, anotações do dia a dia, estimativas das fases do ciclo, rotina de anticoncepcionais, notificações e compartilhamento pela Rede de Apoio em um só lugar.
 
 Por exemplo, uma pessoa pode registrar o início da menstruação pelo celular, anotar cólicas ou mudanças de humor no Diário e consultar o calendário e o histórico para observar se essas experiências se repetem. Se quiser compartilhar parte do acompanhamento, pode convidar alguém e escolher as informações que essa pessoa poderá consultar.
 
@@ -103,19 +103,19 @@ Por exemplo, uma pessoa pode registrar o início da menstruação pelo celular, 
     <th width="620" align="left">Finalidade</th>
   </tr>
   <tr>
-    <td>JavaScript e Node.js</td>
+    <td>JavaScript e Node.js 22</td>
     <td>Desenvolvimento do backend</td>
   </tr>
   <tr>
-    <td>Express</td>
+    <td>Express 5</td>
     <td>Implementação da API REST</td>
   </tr>
   <tr>
-    <td>Prisma</td>
+    <td>Prisma 7</td>
     <td>Mapeamento e gerenciamento dos dados</td>
   </tr>
   <tr>
-    <td>SQLite</td>
+    <td>SQLite com <code>better-sqlite3</code></td>
     <td>Persistência dos dados</td>
   </tr>
 </table>
@@ -124,7 +124,7 @@ A comunicação com a API utiliza JSON. As rotas protegidas exigem autenticaçã
 
 ### 3.2. Instalação e execução
 
-**Pré-requisito:** Node.js 22.13 ou superior da série 22.
+**Pré-requisito:** Node.js 22.
 
 **Etapa 1 — Instalação das dependências**
 
@@ -143,12 +143,20 @@ Copie o arquivo `backend/.env.example` para `backend/.env` e configure as seguin
     <th width="620" align="left">Descrição</th>
   </tr>
   <tr>
+    <td><code>PORT</code></td>
+    <td>Porta HTTP utilizada pela API</td>
+  </tr>
+  <tr>
     <td><code>DATABASE_URL</code></td>
     <td>Configuração da conexão com o banco de dados</td>
   </tr>
   <tr>
-    <td><code>JWT_SECRET</code></td>
-    <td>Chave utilizada na autenticação</td>
+    <td><code>JWT_SECRET</code> e <code>JWT_EXPIRES_IN</code></td>
+    <td>Chave e duração das sessões autenticadas</td>
+  </tr>
+  <tr>
+    <td><code>PARENTAL_CONSENT_BASE_URL</code>, <code>PASSWORD_RESET_BASE_URL</code> e <code>SUPPORT_INVITATION_BASE_URL</code></td>
+    <td>Endereços utilizados nos links de consentimento, recuperação e convites</td>
   </tr>
   <tr>
     <td><code>SMTP_*</code></td>
@@ -175,31 +183,81 @@ A API estará disponível em `http://localhost:3000`.
 <sub>
   <strong>Referências:</strong>
   <a href="backend/.env.example">Exemplo de configuração</a> ·
-  <a href="docs/configuracao.md">Guia de instalação</a>
+  <a href="backend/package.json">Comandos do backend</a>
 </sub>
 
 ### 3.3. Entidades
 
 <table width="100%">
   <tr>
-    <th width="280" align="left">Entidade</th>
+    <th width="280" align="left">Entidades</th>
     <th width="620" align="left">Atributos principais</th>
   </tr>
   <tr>
-    <td><code>Usuario</code></td>
-    <td>Nome e e-mail</td>
+    <td>
+      <code>Usuario</code><br>
+      <code>ConfirmacaoEmail</code><br>
+      <code>ConsentimentoParental</code><br>
+      <code>Sessao</code><br>
+      <code>RecuperacaoSenha</code>
+    </td>
+    <td>Nome, nascimento, e-mail, papel, status da conta, tokens, validades e estados de confirmação e acesso</td>
   </tr>
   <tr>
-    <td><code>RegistroCiclo</code></td>
-    <td>Datas de início e fim</td>
+    <td>
+      <code>RegistroCiclo</code><br>
+      <code>DiaMenstruacao</code><br>
+      <code>SincronizacaoMenstrual</code><br>
+      <code>Previsao</code><br>
+      <code>AnaliseTermicaCiclo</code>
+    </td>
+    <td>Datas menstruais, duração e classificação do ciclo, sincronização, fases previstas, confiança e análise térmica</td>
   </tr>
   <tr>
-    <td><code>RegistroDiario</code></td>
-    <td>Data e dados do registro</td>
+    <td>
+      <code>MacrocategoriaDiario</code><br>
+      <code>CategoriaDiario</code><br>
+      <code>OpcaoDiario</code><br>
+      <code>ConfiguracaoDiario</code><br>
+      <code>PreferenciaMacrocategoriaDiario</code><br>
+      <code>PreferenciaCategoriaDiario</code><br>
+      <code>RegistroDiario</code><br>
+      <code>RegistroDiarioCategoria</code><br>
+      <code>RegistroDiarioOpcao</code><br>
+      <code>MedicaoTemperaturaBasal</code>
+    </td>
+    <td>Macrocategorias, categorias, opções, preferências, data, sintomas, anotações e medições de temperatura</td>
   </tr>
   <tr>
-    <td><code>Anticoncepcional</code></td>
-    <td>Nome, tipo e horários</td>
+    <td>
+      <code>Anticoncepcional</code><br>
+      <code>UsoAnticoncepcional</code>
+    </td>
+    <td>Tipo, frequência, horários, validade e histórico de uso dos anticoncepcionais</td>
+  </tr>
+  <tr>
+    <td>
+      <code>CategoriaPermissao</code><br>
+      <code>VinculoRedeApoio</code>
+    </td>
+    <td>Nome da categoria, permissões, e-mail convidado, contato, aparência, status e validade do vínculo</td>
+  </tr>
+  <tr>
+    <td>
+      <code>PreferenciaNotificacao</code><br>
+      <code>Notificacao</code><br>
+      <code>DispositivoPush</code><br>
+      <code>EntregaPush</code><br>
+      <code>CatalogoNotificacao</code>
+    </td>
+    <td>Preferências, origem, evento, agendamento, status, dispositivos, tentativas de entrega e catálogo</td>
+  </tr>
+  <tr>
+    <td>
+      <code>Conversa</code><br>
+      <code>Mensagem</code>
+    </td>
+    <td>Pessoa usuária, remetente, conteúdo, status e datas das conversas e mensagens</td>
   </tr>
 </table>
 
@@ -243,6 +301,34 @@ A API estará disponível em `http://localhost:3000`.
       Lista os registros do Diário.
     </td>
   </tr>
+  <tr>
+    <td><strong>Configurações da conta</strong></td>
+    <td>
+      <code>GET /users/me</code><br>
+      Consulta o perfil e as configurações da pessoa autenticada.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Anticoncepcionais</strong></td>
+    <td>
+      <code>GET /api/anticoncepcionais</code><br>
+      Lista os anticoncepcionais ativos e seus dados de uso.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Rede de Apoio</strong></td>
+    <td>
+      <code>GET /support-network/permission-categories</code><br>
+      Lista as categorias de permissão da titular.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Notificações</strong></td>
+    <td>
+      <code>GET /api/preferencias-notificacao</code><br>
+      Consulta as preferências e os eventos de notificação disponíveis.
+    </td>
+  </tr>
 </table>
 
 <details>
@@ -272,7 +358,7 @@ A API estará disponível em `http://localhost:3000`.
 
 <sub>
   <strong>Referência:</strong>
-  <a href="docs/api.md">Documentação completa da API</a>
+  <a href="backend/src/shared/http/server.js">Rotas registradas da API</a>
 </sub>
 
 ### 3.5. Validações
@@ -323,11 +409,11 @@ Os dados são persistidos pelo Prisma no arquivo SQLite definido pela variável 
     <th width="620" align="left">Finalidade</th>
   </tr>
   <tr>
-    <td>React Native</td>
+    <td>React Native 0.88</td>
     <td>Desenvolvimento da aplicação mobile</td>
   </tr>
   <tr>
-    <td>Expo</td>
+    <td>Expo SDK 58</td>
     <td>Ambiente de desenvolvimento e execução</td>
   </tr>
 </table>
@@ -346,7 +432,7 @@ Os dados são persistidos pelo Prisma no arquivo SQLite definido pela variável 
   </tr>
   <tr>
     <td>Conta</td>
-    <td>Cadastro, login e recuperação de senha</td>
+    <td>Cadastro, consentimento parental, login, recuperação de senha, perfil, alteração de senha e exclusão da conta</td>
   </tr>
   <tr>
     <td>Ciclo menstrual</td>
@@ -354,11 +440,19 @@ Os dados são persistidos pelo Prisma no arquivo SQLite definido pela variável 
   </tr>
   <tr>
     <td>Diário e anticoncepcionais</td>
-    <td>Registros do dia a dia e gerenciamento dos anticoncepcionais</td>
+    <td>Registros categorizados do dia a dia, filtros, temperatura basal e gerenciamento dos anticoncepcionais e seus usos</td>
   </tr>
   <tr>
     <td>Rede de Apoio</td>
-    <td>Convites e gerenciamento de categorias de permissão</td>
+    <td>Convites, contatos, categorias de permissão e visualização compartilhada de ciclo e Diário</td>
+  </tr>
+  <tr>
+    <td>Notificações</td>
+    <td>Preferências por evento, lembrete do Diário, registro do dispositivo e recebimento de notificações push</td>
+  </tr>
+  <tr>
+    <td>Configurações e informações legais</td>
+    <td>Tema claro, escuro ou automático, configurações da conta, privacidade e termos de uso</td>
   </tr>
 </table>
 
@@ -398,8 +492,8 @@ Escaneie o QR Code gerado utilizando o Expo Go compatível com o SDK do projeto.
 <sub>
   <strong>Referências:</strong>
   <a href="frontend/.env.example">Exemplo de configuração</a> ·
-  <a href="docs/frontend.md">Guia do frontend</a> ·
-  <a href="docs/telas-endpoints.md">Mapa de telas e endpoints</a>
+  <a href="frontend/package.json">Comandos e dependências</a> ·
+  <a href="frontend/src/features">Módulos da aplicação</a>
 </sub>
 
 ---
