@@ -12,7 +12,6 @@ Tickets indicam aceitação pelo Expo. Recibos bem-sucedidos indicam encaminhame
 
 ## Verificar
 
-- Em desenvolvimento, abra **Configurações → Notificações → Teste de notificações** no celular. Toque em um tipo para solicitar uma prévia na barra nativa. O atalho fica fora do aplicativo de produção. A prévia local verifica apresentação e permissão do sistema sem usar credenciais, backend ou dados da conta.
 - Backend: `npm run db:validate-migrations` e `node --test tests/features/notifications/*.test.js`.
 - Frontend: `npm run config:validate` e `npm test -- tests/features/notifications tests/app/App.integration.test.jsx`.
 - Aparelhos físicos: confira Android e iOS em primeiro plano, segundo plano, fechado normalmente e com a tela bloqueada. Repita com permissão negada, dois dispositivos, troca de conta, logout, token renovado e reinstalação.

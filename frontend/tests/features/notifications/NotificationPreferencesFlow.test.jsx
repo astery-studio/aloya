@@ -145,20 +145,11 @@ test('revalida as opções da Rede de Apoio ao abrir a configuração individual
     expect(screen.queryByRole('switch', { name: 'Receber dicas de como apoiar' })).toBeNull();
 });
 
-test('abre o catálogo completo de testes mesmo com a API indisponível', async () => {
+test('não exibe o atalho de teste de notificações', async () => {
     const buscar = jest.fn().mockRejectedValue(new Error('API indisponível'));
-    const onVoltar = await montar({ buscar });
-    await tocar('Teste de notificações');
-    expect(screen.getByRole('header', { name: 'Teste de notificações' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Convite aceito' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Convite recusado' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Dica de apoio na fase menstrual' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Retirada do anel' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Novo dispositivo' })).toBeOnTheScreen();
+    await montar({ buscar });
+    expect(screen.queryByRole('button', { name: 'Teste de notificações' })).toBeNull();
     expect(buscar).toHaveBeenCalledTimes(1);
-    await tocar('Voltar');
-    expect(screen.getByRole('button', { name: 'Ciclo e Previsões' })).toBeOnTheScreen();
-    expect(onVoltar).not.toHaveBeenCalled();
 });
 
 test('mantém a categoria aberta e recupera as preferências após uma falha de leitura', async () => {

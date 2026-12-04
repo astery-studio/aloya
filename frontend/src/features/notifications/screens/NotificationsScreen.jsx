@@ -14,7 +14,6 @@ const categorias = [
 export function NotificationsScreen({
     contato = false,
     onAbrirCategoria,
-    onAbrirTeste,
     onVoltar
 }) {
     const { cores, typography } = useTheme();
@@ -37,9 +36,6 @@ export function NotificationsScreen({
                 {categoriasVisiveis.map(({ id, ...campo }) => (
                     <NavigationField key={id} {...campo} labelSemLimite onPress={() => onAbrirCategoria(id)} />
                 ))}
-                {onAbrirTeste && (
-                    <NavigationField label="Teste de notificações" labelSemLimite onPress={onAbrirTeste} />
-                )}
             </View>
         </SettingsLayout>
     );
