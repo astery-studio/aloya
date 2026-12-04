@@ -151,12 +151,24 @@ Copie o arquivo `backend/.env.example` para `backend/.env` e configure as seguin
     <td>Configuração da conexão com o banco de dados</td>
   </tr>
   <tr>
-    <td><code>JWT_SECRET</code> e <code>JWT_EXPIRES_IN</code></td>
-    <td>Chave e duração das sessões autenticadas</td>
+    <td><code>JWT_SECRET</code></td>
+    <td>Chave utilizada na autenticação</td>
   </tr>
   <tr>
-    <td><code>PARENTAL_CONSENT_BASE_URL</code>, <code>PASSWORD_RESET_BASE_URL</code> e <code>SUPPORT_INVITATION_BASE_URL</code></td>
-    <td>Endereços utilizados nos links de consentimento, recuperação e convites</td>
+    <td><code>JWT_EXPIRES_IN</code></td>
+    <td>Duração das sessões autenticadas</td>
+  </tr>
+  <tr>
+    <td><code>PARENTAL_CONSENT_BASE_URL</code></td>
+    <td>Endereço utilizado nos links de consentimento parental</td>
+  </tr>
+  <tr>
+    <td><code>PASSWORD_RESET_BASE_URL</code></td>
+    <td>Endereço utilizado nos links de recuperação de senha</td>
+  </tr>
+  <tr>
+    <td><code>SUPPORT_INVITATION_BASE_URL</code></td>
+    <td>Endereço utilizado nos convites da Rede de Apoio</td>
   </tr>
   <tr>
     <td><code>SMTP_*</code></td>
@@ -194,70 +206,128 @@ A API estará disponível em `http://localhost:3000`.
     <th width="620" align="left">Atributos principais</th>
   </tr>
   <tr>
-    <td>
-      <code>Usuario</code><br>
-      <code>ConfirmacaoEmail</code><br>
-      <code>ConsentimentoParental</code><br>
-      <code>Sessao</code><br>
-      <code>RecuperacaoSenha</code>
-    </td>
-    <td>Nome, nascimento, e-mail, papel, status da conta, tokens, validades e estados de confirmação e acesso</td>
+    <td><code>Usuario</code></td>
+    <td>Nome, nascimento, e-mail, papel, status da conta, preferências e parâmetros do ciclo</td>
   </tr>
   <tr>
-    <td>
-      <code>RegistroCiclo</code><br>
-      <code>DiaMenstruacao</code><br>
-      <code>SincronizacaoMenstrual</code><br>
-      <code>Previsao</code><br>
-      <code>AnaliseTermicaCiclo</code>
-    </td>
-    <td>Datas menstruais, duração e classificação do ciclo, sincronização, fases previstas, confiança e análise térmica</td>
+    <td><code>ConfirmacaoEmail</code></td>
+    <td>Token, status, validade e data de utilização da confirmação</td>
   </tr>
   <tr>
-    <td>
-      <code>MacrocategoriaDiario</code><br>
-      <code>CategoriaDiario</code><br>
-      <code>OpcaoDiario</code><br>
-      <code>ConfiguracaoDiario</code><br>
-      <code>PreferenciaMacrocategoriaDiario</code><br>
-      <code>PreferenciaCategoriaDiario</code><br>
-      <code>RegistroDiario</code><br>
-      <code>RegistroDiarioCategoria</code><br>
-      <code>RegistroDiarioOpcao</code><br>
-      <code>MedicaoTemperaturaBasal</code>
-    </td>
-    <td>Macrocategorias, categorias, opções, preferências, data, sintomas, anotações e medições de temperatura</td>
+    <td><code>ConsentimentoParental</code></td>
+    <td>Responsável legal, token, status, validade e data da resposta</td>
   </tr>
   <tr>
-    <td>
-      <code>Anticoncepcional</code><br>
-      <code>UsoAnticoncepcional</code>
-    </td>
-    <td>Tipo, frequência, horários, validade e histórico de uso dos anticoncepcionais</td>
+    <td><code>Sessao</code></td>
+    <td>Token, dispositivo, validade e data de revogação da sessão</td>
   </tr>
   <tr>
-    <td>
-      <code>CategoriaPermissao</code><br>
-      <code>VinculoRedeApoio</code>
-    </td>
-    <td>Nome da categoria, permissões, e-mail convidado, contato, aparência, status e validade do vínculo</td>
+    <td><code>RecuperacaoSenha</code></td>
+    <td>Token, validade, status e data de utilização do link</td>
   </tr>
   <tr>
-    <td>
-      <code>PreferenciaNotificacao</code><br>
-      <code>Notificacao</code><br>
-      <code>DispositivoPush</code><br>
-      <code>EntregaPush</code><br>
-      <code>CatalogoNotificacao</code>
-    </td>
-    <td>Preferências, origem, evento, agendamento, status, dispositivos, tentativas de entrega e catálogo</td>
+    <td><code>RegistroCiclo</code></td>
+    <td>Datas, durações, classificação e indicação de ciclo inicial</td>
   </tr>
   <tr>
-    <td>
-      <code>Conversa</code><br>
-      <code>Mensagem</code>
-    </td>
-    <td>Pessoa usuária, remetente, conteúdo, status e datas das conversas e mensagens</td>
+    <td><code>SincronizacaoMenstrual</code></td>
+    <td>Chave, solicitação, resultado e data da sincronização</td>
+  </tr>
+  <tr>
+    <td><code>DiaMenstruacao</code></td>
+    <td>Data menstrual e status de sincronização</td>
+  </tr>
+  <tr>
+    <td><code>Previsao</code></td>
+    <td>Fases, janela fértil, duração prevista e nível de confiança</td>
+  </tr>
+  <tr>
+    <td><code>MacrocategoriaDiario</code></td>
+    <td>Nome, ordem e indicação de conteúdo sensível</td>
+  </tr>
+  <tr>
+    <td><code>CategoriaDiario</code></td>
+    <td>Macrocategoria, nome, ordem, tipo de valor e sensibilidade</td>
+  </tr>
+  <tr>
+    <td><code>OpcaoDiario</code></td>
+    <td>Categoria, grupo, nome e ordem da opção</td>
+  </tr>
+  <tr>
+    <td><code>ConfiguracaoDiario</code></td>
+    <td>Pessoa usuária, versão e datas da configuração</td>
+  </tr>
+  <tr>
+    <td><code>PreferenciaMacrocategoriaDiario</code></td>
+    <td>Pessoa usuária, macrocategoria e estado de ativação</td>
+  </tr>
+  <tr>
+    <td><code>PreferenciaCategoriaDiario</code></td>
+    <td>Pessoa usuária, categoria e estado de ativação</td>
+  </tr>
+  <tr>
+    <td><code>RegistroDiario</code></td>
+    <td>Data, sintomas, anotação, temperatura, fase e realização do check-in</td>
+  </tr>
+  <tr>
+    <td><code>RegistroDiarioCategoria</code></td>
+    <td>Categoria, nomes históricos e valores registrados</td>
+  </tr>
+  <tr>
+    <td><code>RegistroDiarioOpcao</code></td>
+    <td>Opção, grupo e nome histórico selecionado</td>
+  </tr>
+  <tr>
+    <td><code>MedicaoTemperaturaBasal</code></td>
+    <td>Valor, unidade, precisão, interferência e estado de utilização</td>
+  </tr>
+  <tr>
+    <td><code>AnaliseTermicaCiclo</code></td>
+    <td>Algoritmo, versão, estado, configuração, evidências e período avaliado</td>
+  </tr>
+  <tr>
+    <td><code>Anticoncepcional</code></td>
+    <td>Nome, tipo, frequência, horários, validade, alerta e estado de ativação</td>
+  </tr>
+  <tr>
+    <td><code>UsoAnticoncepcional</code></td>
+    <td>Data, horário programado, confirmação, status e indicação de atraso</td>
+  </tr>
+  <tr>
+    <td><code>CategoriaPermissao</code></td>
+    <td>Nome normalizado e conjunto de dados visíveis</td>
+  </tr>
+  <tr>
+    <td><code>VinculoRedeApoio</code></td>
+    <td>Titular, contato, convite, permissões, aparência, status e validade</td>
+  </tr>
+  <tr>
+    <td><code>PreferenciaNotificacao</code></td>
+    <td>Eventos ativos, horário do Diário, antecedências e ajustes individuais</td>
+  </tr>
+  <tr>
+    <td><code>Notificacao</code></td>
+    <td>Origem, evento, agendamento, disparo, intensidade e status de envio</td>
+  </tr>
+  <tr>
+    <td><code>DispositivoPush</code></td>
+    <td>Instalação, token, plataforma, fuso, vínculo e invalidação</td>
+  </tr>
+  <tr>
+    <td><code>EntregaPush</code></td>
+    <td>Dispositivo, status, tentativas, ticket, aceite e erro</td>
+  </tr>
+  <tr>
+    <td><code>CatalogoNotificacao</code></td>
+    <td>Versão e dados do catálogo de notificações</td>
+  </tr>
+  <tr>
+    <td><code>Conversa</code></td>
+    <td>Pessoa usuária e datas da conversa de suporte</td>
+  </tr>
+  <tr>
+    <td><code>Mensagem</code></td>
+    <td>Remetente, conteúdo, status e datas da mensagem</td>
   </tr>
 </table>
 
@@ -439,8 +509,12 @@ Os dados são persistidos pelo Prisma no arquivo SQLite definido pela variável 
     <td>Registro e edição de menstruação, calendário, histórico e estimativas quando há dados suficientes</td>
   </tr>
   <tr>
-    <td>Diário e anticoncepcionais</td>
-    <td>Registros categorizados do dia a dia, filtros, temperatura basal e gerenciamento dos anticoncepcionais e seus usos</td>
+    <td>Diário</td>
+    <td>Registros categorizados do dia a dia, filtros, histórico e temperatura basal</td>
+  </tr>
+  <tr>
+    <td>Anticoncepcionais</td>
+    <td>Cadastro, edição, remoção e acompanhamento dos usos programados</td>
   </tr>
   <tr>
     <td>Rede de Apoio</td>
@@ -451,8 +525,12 @@ Os dados são persistidos pelo Prisma no arquivo SQLite definido pela variável 
     <td>Preferências por evento, lembrete do Diário, registro do dispositivo e recebimento de notificações push</td>
   </tr>
   <tr>
-    <td>Configurações e informações legais</td>
-    <td>Tema claro, escuro ou automático, configurações da conta, privacidade e termos de uso</td>
+    <td>Configurações</td>
+    <td>Tema claro, escuro ou automático e gerenciamento da conta</td>
+  </tr>
+  <tr>
+    <td>Informações legais</td>
+    <td>Consulta à Política de Privacidade e aos Termos de Uso</td>
   </tr>
 </table>
 
