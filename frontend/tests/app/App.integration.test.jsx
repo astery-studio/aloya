@@ -702,17 +702,13 @@ describe('App integrado', () => {
         expect(servicos.supportNotificationPreferencesService.buscar).toHaveBeenCalledTimes(1);
     });
 
-    test('mantém o teste de notificações e retira o atalho de prévia da Rede de Apoio', async () => {
+    test('retira os atalhos de teste das notificações', async () => {
         obterToken.mockResolvedValue({ token: 'token-valido' });
         await render(<App />);
         await fireEvent.press(await screen.findByRole('button', { name: 'Abrir configurações' }));
         await fireEvent.press(await screen.findByRole('button', { name: 'Notificações' }));
         expect(screen.queryByRole('button', { name: 'Teste da tela da Rede de Apoio' })).toBeNull();
-        await fireEvent.press(screen.getByRole('button', { name: 'Teste de notificações' }));
-        expect(screen.getByRole('header', { name: 'Teste de notificações' })).toBeOnTheScreen();
-
-        await act(() => expect(voltarHardware()).toBe(true));
-        expect(screen.getByRole('header', { name: 'Notificações' })).toBeOnTheScreen();
+        expect(screen.queryByRole('button', { name: 'Teste de notificações' })).toBeNull();
 
         await act(() => expect(voltarHardware()).toBe(true));
         expect(screen.getByText('Configurações')).toBeOnTheScreen();

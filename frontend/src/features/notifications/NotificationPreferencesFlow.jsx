@@ -14,7 +14,6 @@ import {
 } from './notificationCatalog';
 import { NotificationGroupSettingsScreen } from './screens/NotificationGroupSettingsScreen';
 import { NotificationIndividualSettingsScreen } from './screens/NotificationIndividualSettingsScreen';
-import { NotificationPreviewScreen } from './screens/NotificationPreviewScreen';
 import { NotificationsScreen } from './screens/NotificationsScreen';
 import { NotificationTimeScreen } from './screens/NotificationTimeScreen';
 import { useNotificationPreferences } from './useNotificationPreferences';
@@ -51,8 +50,7 @@ export function NotificationPreferencesFlow({
         if (emCadastro) {
             recarregarMetodos();
             definirPagina('grupo');
-        } else if (pagina === 'teste') definirPagina('grupo');
-        else if (!categoriaId) onVoltar();
+        } else if (!categoriaId) onVoltar();
         else if (pagina === 'horario') definirPagina('individual');
         else if (pagina === 'individual') definirPagina('grupo');
         else definirCategoria(null);
@@ -79,9 +77,6 @@ export function NotificationPreferencesFlow({
         }
     }
 
-    if (__DEV__ && !contato && pagina === 'teste')
-        return <NotificationPreviewScreen onVoltar={voltar} />;
-
     if (!categoriaId)
         return (
             <NotificationsScreen
@@ -91,7 +86,6 @@ export function NotificationPreferencesFlow({
                     if (id === 'anticoncepcional') recarregarMetodos();
                     definirCategoria(id);
                 }}
-                onAbrirTeste={__DEV__ && !contato ? () => definirPagina('teste') : undefined}
                 onVoltar={voltar}
             />
         );
