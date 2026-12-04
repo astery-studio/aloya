@@ -42,3 +42,7 @@ Desktop.ini
 .vscode/
 .idea/
 *.code-workspace
+
+# Ignorar para móveis
+docs/
+
