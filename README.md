@@ -1,669 +1,608 @@
-# aloya
-Aloya é um aplicativo mobile de rastreamento menstrual que acompanha as 4 fases do ciclo, promove educação e autoconhecimento e inclui funcionalidades para parceiros e outros membros. Com uma estética agênero e inclusiva, busca acolher todo o espectro de pessoas que menstruam, sem limitar a experiência ao público feminino.
+<div align="center">
 
+  <h1>Aloya</h1>
 
-## Enunciado
+  <p>
+    Aplicativo de acompanhamento menstrual e autoconhecimento
+  </p>
 
-<!-- prettier-ignore-start -->
+  <p>
+    <strong>Astery Studio</strong><br>
+    Programação para Dispositivos Móveis — 2026.2
+  </p>
 
-Crie uma tela de cadastro em um aplicativo de namoro.
+  <p>
+    <a href="#descrição-do-projeto">Sobre o projeto</a> &nbsp;·&nbsp;
+    <a href="#api-rest">Backend</a> &nbsp;·&nbsp;
+    <a href="#aplicação-mobile">Frontend</a> &nbsp;·&nbsp;
+    <a href="#organização-git">Git</a> &nbsp;·&nbsp;
+    <a href="#contribuições-individuais">Contribuições</a>
+  </p>
 
-
-
-Use HTML, CSS e JavaScript em um único arquivo index.html, com a interface em português. A tela deve funcionar no navegador sem backend ou recursos externos. Entregue apenas o código completo em um bloco.
+</div>
 
 ---
 
-Crie uma tela de aplicativo de beleza.
+## 01. Identificação da equipe
 
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Campo</th>
+    <th width="620" align="left">Informação</th>
+  </tr>
+  <tr>
+    <td>Disciplina</td>
+    <td>Programação para Dispositivos Móveis</td>
+  </tr>
+  <tr>
+    <td>Período</td>
+    <td>2026.2</td>
+  </tr>
+  <tr>
+    <td>Projeto</td>
+    <td>Aloya</td>
+  </tr>
+  <tr>
+    <td>Equipe</td>
+    <td>Aloya</td>
+  </tr>
+</table>
 
+### Integrantes
 
-Use HTML, CSS e JavaScript em um único arquivo index.html, com a interface em português. A tela deve funcionar no navegador sem backend ou recursos externos. Entregue apenas o código completo em um bloco.
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Integrante</th>
+    <th width="620" align="left">Identificação acadêmica</th>
+  </tr>
+  <tr>
+    <td>
+      <strong>Carla Cristina Sousa Araújo</strong><br>
+      <sub>Product Owner</sub>
+    </td>
+    <td>
+      Matrícula: 571600<br>
+      Turma: T01A — Tarde<br>
+      GitHub: <a href="https://github.com/CarlaCristinaSA">@CarlaCristinaSA</a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <strong>Kaylanne de Jesus Sousa Sátiro</strong><br>
+      <sub>UI/UX Designer</sub>
+    </td>
+    <td>
+      Matrícula: 567741<br>
+      Turma: T01A — Tarde<br>
+      GitHub: <a href="https://github.com/kaylannesatiro">@kaylannesatiro</a>
+    </td>
+  </tr>
+</table>
+
+<a id="descrição-do-projeto"></a>
+
+## 02. Descrição do projeto
+
+O **Aloya** é um aplicativo de acompanhamento menstrual e autoconhecimento. Foi pensado para pessoas que menstruam, independentemente da identidade de gênero, e para pessoas de confiança que elas convidem para sua Rede de Apoio.
+
+O objetivo é reunir datas da menstruação, anotações do dia a dia, estimativas das fases do ciclo e a rotina de anticoncepcionais em um só lugar.
+
+Por exemplo, uma pessoa pode registrar o início da menstruação pelo celular, anotar cólicas ou mudanças de humor no Diário e consultar o calendário e o histórico para observar se essas experiências se repetem. Se quiser compartilhar parte do acompanhamento, pode convidar alguém e escolher as informações que essa pessoa poderá consultar.
 
 ---
 
-Crie uma tela inicial de um aplicativo de acompanhamento menstrual. A tela deve mostrar um resumo do acompanhamento e permitir registrar o início de um ciclo.\
-&#x20;Use HTML, CSS e JavaScript em um único arquivo index.html. Escreva os textos da interface em português. A tela deve abrir diretamente no navegador e funcionar com dados fictícios, sem backend, bibliotecas ou recursos externos. Entregue apenas o código completo em um bloco.
+<a id="api-rest"></a>
 
-<!-- prettier-ignore-end -->
+## 03. API REST
 
-## Respostas
+### 3.1. Tecnologias
 
-### Cadastro em aplicativo de namoro
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Tecnologia</th>
+    <th width="620" align="left">Finalidade</th>
+  </tr>
+  <tr>
+    <td>JavaScript e Node.js</td>
+    <td>Desenvolvimento do backend</td>
+  </tr>
+  <tr>
+    <td>Express</td>
+    <td>Implementação da API REST</td>
+  </tr>
+  <tr>
+    <td>Prisma</td>
+    <td>Mapeamento e gerenciamento dos dados</td>
+  </tr>
+  <tr>
+    <td>SQLite</td>
+    <td>Persistência dos dados</td>
+  </tr>
+</table>
 
-```html
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entre Nós | Cadastro</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, sans-serif;
-      background: #fff3ed;
-      color: #321e30;
-      --accent: #a13355;
-    }
+A comunicação com a API utiliza JSON. As rotas protegidas exigem autenticação por meio do cabeçalho `Authorization: Bearer <token>`.
 
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: clamp(1rem, 4vw, 3rem); }
-    main {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      width: min(58rem, 100%);
-      min-height: min(42rem, 90vh);
-      margin: auto;
-      overflow: hidden;
-      border-radius: 2rem;
-      background: #fffdfb;
-      box-shadow: 0 1rem 4rem #4e224317;
-    }
+### 3.2. Instalação e execução
 
-    .intro {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 4rem;
-      padding: clamp(1.5rem, 5vw, 3.5rem);
-      overflow: hidden;
-      background: #54243f;
-      color: #fff3ed;
-    }
+**Pré-requisito:** Node.js 22.13 ou superior da série 22.
 
-    .intro::before, .intro::after {
-      position: absolute;
-      z-index: -1;
-      width: 17rem;
-      aspect-ratio: 1;
-      border: 2px solid #ffab9f88;
-      border-radius: 50%;
-      content: "";
-    }
+**Etapa 1 — Instalação das dependências**
 
-    .intro::before {
-      top: 15%;
-      left: 25%;
-      box-shadow: 0 0 0 2rem #ffab9f12, 0 0 0 4rem #ffab9f0a;
-    }
-
-    .intro::after { top: 29%; left: 48%; }
-    .brand { font-weight: 750; letter-spacing: .04em; }
-    .intro p { margin: 0; }
-    .intro .tagline { max-width: 12ch; font: 2.7rem/.98 Georgia, serif; }
-    .panel { align-self: center; padding: clamp(1.5rem, 5vw, 3.5rem); }
-    h1 { margin: 0; font: 3rem/1.05 Georgia, serif; }
-    .hint { color: #655262; line-height: 1.5; }
-    form, .field { display: grid; gap: .4rem; }
-    form { gap: 1rem; margin-top: 1.5rem; }
-    label { font-weight: 650; }
-    input, button { font: inherit; }
-    input {
-      width: 100%;
-      min-width: 0;
-      min-height: 2.9rem;
-      padding: .65rem .85rem;
-      border: 1px solid #a894a2;
-      border-radius: .7rem;
-      background: #fff;
-      color: inherit;
-    }
-
-    .password { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
-    small { color: #655262; }
-    button {
-      min-height: 2.9rem;
-      padding: .65rem .9rem;
-      border: 1px solid var(--accent);
-      border-radius: .7rem;
-      background: transparent;
-      color: var(--accent);
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .primary { background: var(--accent); color: #fff; }
-    .primary:hover { background: #802441; }
-    :focus-visible { outline: 3px solid #a13355; outline-offset: 3px; }
-    #resultado { margin-top: 1rem; color: #325a40; font-weight: 650; }
-    #resultado:empty { margin-top: 0; }
-
-    @media (max-width: 44rem) {
-      main { grid-template-columns: 1fr; min-height: auto; }
-      .intro { gap: 1.5rem; }
-      .intro .tagline { max-width: 15ch; font-size: 2rem; }
-      h1 { font-size: 2.4rem; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <header class="intro">
-      <p class="brand">Entre Nós</p>
-      <p class="tagline">Toda conexão começa com um oi.</p>
-    </header>
-
-    <section class="panel" aria-labelledby="titulo">
-      <h1 id="titulo">Criar perfil</h1>
-      <p class="hint">Experimente o cadastro com dados fictícios. O aplicativo é voltado para pessoas com 18 anos ou mais.</p>
-
-      <form id="cadastro">
-        <div class="field">
-          <label for="nome">Nome de perfil</label>
-          <input id="nome" type="text" maxlength="40" placeholder="Ex.: Alex" required>
-        </div>
-
-        <div class="field">
-          <label for="nascimento">Data de nascimento</label>
-          <input id="nascimento" type="date" required>
-        </div>
-
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input id="email" type="email" placeholder="alex@exemplo.com" required>
-        </div>
-
-        <div class="field">
-          <label for="senha">Senha</label>
-          <div class="password">
-            <input id="senha" type="password" minlength="8" autocomplete="new-password" aria-describedby="dica-senha" required>
-            <button id="alternar-senha" type="button" aria-controls="senha">Mostrar senha</button>
-          </div>
-          <small id="dica-senha">Use pelo menos 8 caracteres.</small>
-        </div>
-
-        <button class="primary" type="submit">Criar perfil de demonstração</button>
-      </form>
-      <p id="resultado" role="status"></p>
-    </section>
-  </main>
-
-  <script>
-    const form = document.querySelector('#cadastro');
-    const nameField = document.querySelector('#nome');
-    const birthField = document.querySelector('#nascimento');
-    const passwordField = document.querySelector('#senha');
-    const toggle = document.querySelector('#alternar-senha');
-    const result = document.querySelector('#resultado');
-
-    function formatInputDate(date) {
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      return [date.getFullYear(), month, day].join('-');
-    }
-
-    function validateProfile() {
-      const today = new Date();
-      const latestBirth = new Date(today.getFullYear() - 18, today.getMonth(), 1);
-      const lastDay = new Date(latestBirth.getFullYear(), latestBirth.getMonth() + 1, 0).getDate();
-      latestBirth.setDate(Math.min(today.getDate(), lastDay));
-
-      birthField.max = formatInputDate(today);
-      nameField.setCustomValidity(
-        nameField.value && nameField.value.trim().length < 2 ? 'Digite pelo menos 2 caracteres no nome.' : ''
-      );
-      birthField.setCustomValidity(
-        birthField.value && birthField.value > formatInputDate(latestBirth) ? 'O cadastro é para pessoas com 18 anos ou mais.' : ''
-      );
-    }
-
-    function setPasswordVisibility(visible) {
-      passwordField.type = visible ? 'text' : 'password';
-      toggle.textContent = visible ? 'Ocultar senha' : 'Mostrar senha';
-    }
-
-    validateProfile();
-    form.addEventListener('input', () => {
-      result.textContent = '';
-      validateProfile();
-    });
-
-    toggle.addEventListener('click', () => {
-      setPasswordVisibility(passwordField.type === 'password');
-    });
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      validateProfile();
-      if (!form.reportValidity()) return;
-      result.textContent = 'Tudo pronto, ' + nameField.value.trim() + '! Seu cadastro de demonstração foi concluído.';
-      form.reset();
-      setPasswordVisibility(false);
-    });
-  </script>
-</body>
-</html>
+```bash
+cd backend
+npm ci
 ```
 
-### Aplicativo de beleza
+**Etapa 2 — Configuração do ambiente**
 
-```html
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Botânica | Rotina de beleza</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, sans-serif;
-      background: #f2f2e7;
-      color: #293323;
-      --green: #38513c;
-      --muted: #4d594a;
-    }
+Copie o arquivo `backend/.env.example` para `backend/.env` e configure as seguintes variáveis:
 
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: clamp(1rem, 4vw, 3rem); }
-    main { max-width: 55rem; margin: auto; }
-    header {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: clamp(1.5rem, 6vw, 4rem);
-      border-radius: 2rem 2rem .6rem .6rem;
-      background: #d8e2c7;
-    }
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Variável</th>
+    <th width="620" align="left">Descrição</th>
+  </tr>
+  <tr>
+    <td><code>DATABASE_URL</code></td>
+    <td>Configuração da conexão com o banco de dados</td>
+  </tr>
+  <tr>
+    <td><code>JWT_SECRET</code></td>
+    <td>Chave utilizada na autenticação</td>
+  </tr>
+  <tr>
+    <td><code>SMTP_*</code></td>
+    <td>Configuração para testar o envio de e-mails</td>
+  </tr>
+</table>
 
-    .brand { margin: 0 0 2.5rem; font-weight: 750; }
-    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 400; }
-    h1 { max-width: 10ch; font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: .95; }
-    h2 { font-size: clamp(1.55rem, 4vw, 2.2rem); }
-    header p:last-of-type { max-width: 25ch; color: var(--muted); }
+**Etapa 3 — Inicialização do ambiente**
 
-    .leaves {
-      position: absolute;
-      z-index: -1;
-      top: 14%;
-      right: 12%;
-      width: clamp(5rem, 22vw, 14rem);
-      aspect-ratio: 1;
-      border-radius: 75% 0 75% 0;
-      background: repeating-linear-gradient(135deg, #66875d 0 12px, #77996c 12px 14px);
-      transform: rotate(-12deg);
-    }
-
-    .leaves::after {
-      position: absolute;
-      inset: 37% -20% -37% 20%;
-      border-radius: 0 75% 0 75%;
-      background: #a8b989;
-      content: "";
-    }
-
-    .routine { margin-top: 1.25rem; padding: clamp(1.15rem, 4vw, 2rem); border-radius: .6rem .6rem 2rem 2rem; background: #fffdf6; }
-    .controls, .summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-    .periods { display: flex; gap: .35rem; }
-    button, input { font: inherit; }
-    button {
-      min-height: 2.75rem;
-      padding: .55rem 1rem;
-      border: 1px solid #81917b;
-      border-radius: 100vw;
-      background: #fffdf6;
-      color: var(--green);
-      cursor: pointer;
-      font-weight: 650;
-    }
-
-    button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; }
-    :focus-visible { outline: 3px solid #486a49; outline-offset: 3px; }
-    .summary { margin-top: 1.25rem; }
-    #progresso-texto { margin: 0; color: var(--muted); }
-    progress { width: 100%; height: .65rem; margin-top: .6rem; accent-color: var(--green); }
-    ul { margin: .65rem 0 0; padding: 0; list-style: none; }
-    li { border-bottom: 1px solid #dee3d7; }
-    li:last-child { border-bottom: 0; }
-    .step { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .85rem; padding: .9rem .15rem; cursor: pointer; }
-    .step input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--green); }
-    .step strong, .step span span { display: block; }
-    .step span span { margin-top: .15rem; color: var(--muted); font-size: .9rem; }
-
-    @media (max-width: 34rem) {
-      .leaves { right: 8%; opacity: .36; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <p class="brand">Botânica</p>
-      <h1 id="titulo">Sua rotina de beleza</h1>
-      <p>Acompanhe os cuidados com a pele ao longo do dia.</p>
-      <div class="leaves" aria-hidden="true"></div>
-    </header>
-
-    <section class="routine" aria-labelledby="rotina">
-      <div class="controls">
-        <h2 id="rotina">Cuidados de hoje</h2>
-        <div class="periods" role="group" aria-label="Período da rotina">
-          <button type="button" data-periodo="manha" aria-pressed="true">Manhã</button>
-          <button type="button" data-periodo="noite" aria-pressed="false">Noite</button>
-        </div>
-      </div>
-      <div class="summary">
-        <p id="progresso-texto" role="status"></p>
-      </div>
-      <progress id="progresso" aria-label="Progresso da rotina"></progress>
-      <ul id="etapas" aria-label="Etapas da rotina"></ul>
-    </section>
-  </main>
-
-  <script>
-    const routines = {
-      manha: [
-        { id: 'limpeza', title: 'Limpeza suave', description: 'Lave o rosto com seu produto de limpeza.' },
-        { id: 'hidratacao', title: 'Hidratação', description: 'Aplique seu hidratante facial.' },
-        { id: 'protecao', title: 'Proteção solar', description: 'Finalize com seu protetor solar.' }
-      ],
-      noite: [
-        { id: 'remocao', title: 'Remoção de maquiagem', description: 'Remova a maquiagem, se tiver usado.' },
-        { id: 'limpeza', title: 'Limpeza facial', description: 'Lave o rosto para retirar os resíduos do dia.' },
-        { id: 'hidratacao', title: 'Hidratação', description: 'Aplique seu hidratante facial.' }
-      ]
-    };
-
-    const today = new Date().toDateString();
-    const storageKey = 'botanica-rotina:' + today;
-    const list = document.querySelector('#etapas');
-    const progress = document.querySelector('#progresso');
-    const progressText = document.querySelector('#progresso-texto');
-    const buttons = document.querySelectorAll('[data-periodo]');
-    let currentPeriod = 'manha';
-    let completed = new Set();
-
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(saved)) completed = new Set(saved);
-    } catch {
-      // A rotina continua funcionando durante a sessão.
-    }
-
-    function updateProgress() {
-      const steps = routines[currentPeriod];
-      const total = steps.filter((step) => completed.has(currentPeriod + ':' + step.id)).length;
-      progress.max = steps.length;
-      progress.value = total;
-      progressText.textContent = total + ' de ' + steps.length + ' etapas concluídas';
-    }
-
-    function renderRoutine() {
-      const items = routines[currentPeriod].map((step) => {
-        const key = currentPeriod + ':' + step.id;
-        const item = document.createElement('li');
-        const label = document.createElement('label');
-        const checkbox = document.createElement('input');
-        const details = document.createElement('span');
-        const title = document.createElement('strong');
-        const description = document.createElement('span');
-
-        label.className = 'step';
-        checkbox.type = 'checkbox';
-        checkbox.checked = completed.has(key);
-        title.textContent = step.title;
-        description.textContent = step.description;
-        details.append(title, description);
-        label.append(checkbox, details);
-        item.append(label);
-
-        checkbox.addEventListener('change', () => {
-          if (checkbox.checked) completed.add(key);
-          else completed.delete(key);
-          try {
-            localStorage.setItem(storageKey, JSON.stringify([...completed]));
-          } catch {
-            // As marcações continuam disponíveis durante a sessão.
-          }
-          updateProgress();
-        });
-
-        return item;
-      });
-
-      list.replaceChildren(...items);
-      updateProgress();
-    }
-
-    buttons.forEach((button) => button.addEventListener('click', () => {
-      currentPeriod = button.dataset.periodo;
-      buttons.forEach((control) => {
-        control.setAttribute('aria-pressed', String(control === button));
-      });
-      renderRoutine();
-    }));
-
-    renderRoutine();
-  </script>
-</body>
-</html>
+```bash
+npm run db:prepare
+npm run dev
 ```
 
-### Acompanhamento menstrual
+A API estará disponível em `http://localhost:3000`.
 
-```html
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Em Ciclo | Acompanhamento menstrual</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, sans-serif;
-      background: #f2effb;
-      color: #29223e;
-      --accent: #553984;
-      --muted: #574f69;
-    }
+<details>
+  <summary><strong>Observação para ambientes Windows</strong></summary>
 
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: clamp(1rem, 4vw, 3rem); }
-    main { max-width: 49rem; margin: auto; }
-    header { margin-bottom: 1.4rem; }
-    header p { margin: 0 0 .55rem; font-weight: 750; color: var(--accent); }
-    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 400; }
-    h1 { font-size: clamp(2.3rem, 6vw, 4.5rem); line-height: 1; }
-    h2 { font-size: 1.6rem; }
-    .overview {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 1.5rem;
-      padding: clamp(1.25rem, 5vw, 2.5rem);
-      border-radius: 1.5rem;
-      background: #e1d8f9;
-    }
+  Caso o Prisma apresente problemas ao criar o banco SQLite, crie o arquivo vazio `backend/prisma/aloya-dev.db`, se ainda não existir, e execute novamente `npm run db:prepare`.
 
-    .ring {
-      display: grid;
-      width: clamp(6rem, 22vw, 9rem);
-      aspect-ratio: 1;
-      place-content: center;
-      border: .5rem solid #ad97d1;
-      border-radius: 50%;
-      background: #f8f4ff;
-      text-align: center;
-    }
+</details>
 
-    .ring b { font: 2.15rem/1 Georgia, serif; }
-    .ring span { color: var(--muted); font-size: .8rem; }
-    dl { display: grid; gap: .9rem; margin: 1rem 0 0; }
-    dt { margin-bottom: .2rem; color: var(--muted); font-size: .9rem; }
-    dd { margin: 0; font-weight: 700; }
+<sub>
+  <strong>Referências:</strong>
+  <a href="backend/.env.example">Exemplo de configuração</a> ·
+  <a href="docs/configuracao.md">Guia de instalação</a>
+</sub>
 
-    .card {
-      margin-top: 1rem;
-      padding: clamp(1.15rem, 4vw, 1.75rem);
-      border: 1px solid #e4dcf3;
-      border-radius: 1.2rem;
-      background: #fffdff;
-    }
+### 3.3. Entidades
 
-    label { display: block; margin-top: 1rem; font-weight: 650; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .4rem; }
-    input, button {
-      min-height: 2.9rem;
-      padding: .6rem .8rem;
-      border: 1px solid #8a78a4;
-      border-radius: .65rem;
-      font: inherit;
-    }
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Entidade</th>
+    <th width="620" align="left">Atributos principais</th>
+  </tr>
+  <tr>
+    <td><code>Usuario</code></td>
+    <td>Nome e e-mail</td>
+  </tr>
+  <tr>
+    <td><code>RegistroCiclo</code></td>
+    <td>Datas de início e fim</td>
+  </tr>
+  <tr>
+    <td><code>RegistroDiario</code></td>
+    <td>Data e dados do registro</td>
+  </tr>
+  <tr>
+    <td><code>Anticoncepcional</code></td>
+    <td>Nome, tipo e horários</td>
+  </tr>
+</table>
 
-    input { min-width: 0; max-width: 100%; background: #fff; color: inherit; }
-    button {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
-      cursor: pointer;
-      font-weight: 700;
-    }
+<sub>
+  <strong>Referência:</strong>
+  <a href="backend/prisma/schema.prisma">Schema Prisma</a>
+</sub>
 
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    #resultado { margin: .75rem 0 0; color: #3b345a; font-weight: 650; }
-    #resultado:empty { margin: 0; }
-    #historico { margin-bottom: 0; padding-left: 1.35rem; line-height: 1.65; }
-    .note { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+### 3.4. Endpoints
 
-    @media (max-width: 24rem) {
-      .overview { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <p>Em Ciclo</p>
-      <h1>Seu acompanhamento</h1>
-    </header>
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Operação</th>
+    <th width="620" align="left">Endpoint e descrição</th>
+  </tr>
+  <tr>
+    <td><strong>Autenticação</strong></td>
+    <td>
+      <code>POST /auth/login</code><br>
+      Inicia uma sessão e retorna o token.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Registro menstrual</strong></td>
+    <td>
+      <code>POST /api/cycles/registrations</code><br>
+      Registra um dia ou período de menstruação.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Calendário menstrual</strong></td>
+    <td>
+      <code>GET /api/cycles/calendar?mes=2026-09</code><br>
+      Consulta o calendário do mês.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Registros do Diário</strong></td>
+    <td>
+      <code>GET /api/diario/registros</code><br>
+      Lista os registros do Diário.
+    </td>
+  </tr>
+</table>
 
-    <section class="overview" aria-labelledby="resumo">
-      <div>
-        <h2 id="resumo">Resumo do ciclo</h2>
-        <dl>
-          <div>
-            <dt>Último início registrado</dt>
-            <dd id="inicio"></dd>
-          </div>
-          <div>
-            <dt>Próximo início estimado</dt>
-            <dd id="previsao"></dd>
-          </div>
-        </dl>
-      </div>
-      <div class="ring">
-        <span>Dia do ciclo</span>
-        <b id="dia"></b>
-      </div>
-    </section>
+<details>
+  <summary><strong>Exemplo de requisição e resposta</strong></summary>
 
-    <section class="card" aria-labelledby="registro">
-      <h2 id="registro">Registrar início do ciclo</h2>
-      <form id="ciclo">
-        <label for="data">Primeiro dia da menstruação</label>
-        <div class="actions">
-          <input type="date" id="data" required>
-          <button type="submit">Salvar registro</button>
-        </div>
-      </form>
-      <p id="resultado" role="status"></p>
-    </section>
+  **Verificação de disponibilidade de e-mail**
 
-    <section class="card" aria-labelledby="titulo-historico">
-      <h2 id="titulo-historico">Inícios recentes</h2>
-      <ol id="historico"></ol>
-    </section>
+  Endpoint: `POST /auth/email-availability`
 
-    <p class="note">Demonstração com registros fictícios. Use datas fictícias. A estimativa assume um intervalo fixo de 28 dias.</p>
-  </main>
+  Corpo da requisição:
 
-  <script>
-    const millisecondsPerDay = 86_400_000;
-    const storageKey = 'em-ciclo:registros';
-    const dateField = document.querySelector('#data');
-    const form = document.querySelector('#ciclo');
-    const result = document.querySelector('#resultado');
-    const history = document.querySelector('#historico');
-    const formatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+  ```json
+  {
+    "email": "pessoa@example.com"
+  }
+  ```
 
-    function currentDay() {
-      const now = new Date();
-      return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / millisecondsPerDay;
-    }
+  Resposta `200 OK`, quando o e-mail está disponível:
 
-    function dateForInput(day) {
-      return new Date(day * millisecondsPerDay).toISOString().slice(0, 10);
-    }
+  ```json
+  {
+    "disponivel": true
+  }
+  ```
 
-    function formatDay(day) {
-      return formatter.format(day * millisecondsPerDay);
-    }
+</details>
 
-    const today = currentDay();
-    let records = [today - 9, today - 37, today - 65];
+<sub>
+  <strong>Referência:</strong>
+  <a href="docs/api.md">Documentação completa da API</a>
+</sub>
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      const firstDate = Date.UTC(1901, 0, 1) / millisecondsPerDay;
-      if (Array.isArray(saved) && saved.length && saved.every(
-        (day) => Number.isInteger(day) && day >= firstDate && day <= today
-      )) {
-        records = [...new Set(saved)].sort((a, b) => b - a);
-      }
-    } catch {
-      // Os dados fictícios continuam disponíveis durante a sessão.
-    }
+### 3.5. Validações
 
-    function renderSummary() {
-      const latestStart = records[0];
-      const estimatedStart = latestStart + 28;
-      document.querySelector('#dia').textContent = currentDay() - latestStart + 1;
-      document.querySelector('#inicio').textContent = formatDay(latestStart);
-      document.querySelector('#previsao').textContent = estimatedStart < currentDay()
-        ? 'Estimativa anterior: ' + formatDay(estimatedStart)
-        : formatDay(estimatedStart);
-      const items = records.slice(0, 3).map((day) => {
-        const item = document.createElement('li');
-        item.textContent = formatDay(day);
-        return item;
-      });
-      history.replaceChildren(...items);
-    }
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Contexto</th>
+    <th width="620" align="left">Regra de validação</th>
+  </tr>
+  <tr>
+    <td>Cadastro</td>
+    <td>E-mail válido e senha com, no mínimo, oito caracteres</td>
+  </tr>
+  <tr>
+    <td>Registro menstrual</td>
+    <td>Não permite o registro de datas futuras</td>
+  </tr>
+  <tr>
+    <td>Dados inválidos</td>
+    <td>Retorna o código HTTP <code>422</code></td>
+  </tr>
+  <tr>
+    <td>Sessões inválidas</td>
+    <td>Retorna o código HTTP <code>401</code></td>
+  </tr>
+</table>
 
-    dateField.min = '1901-01-01';
-    dateField.max = dateForInput(today);
-    dateField.value = dateForInput(today);
+### 3.6. Persistência
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const now = currentDay();
-      dateField.max = dateForInput(now);
-      if (!form.reportValidity()) return;
+Os dados são persistidos pelo Prisma no arquivo SQLite definido pela variável de ambiente `DATABASE_URL`.
 
-      const startDay = dateField.valueAsNumber / millisecondsPerDay;
-      if (records.includes(startDay)) {
-        result.textContent = 'Já existe um registro para essa data.';
-        return;
-      }
+<sub>
+  <strong>Referência:</strong>
+  <a href="backend/prisma/migrations">Migrações do banco de dados</a>
+</sub>
 
-      records = [...records, startDay].sort((a, b) => b - a);
-      let message = 'Início do ciclo registrado em ' + formatDay(startDay) + '.';
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(records));
-      } catch {
-        message += ' O registro ficará disponível nesta sessão.';
-      }
+---
 
-      renderSummary();
-      result.textContent = message;
-    });
+<a id="aplicação-mobile"></a>
 
-    renderSummary();
-  </script>
-</body>
-</html>
+## 04. Aplicação mobile
+
+### 4.1. Tecnologias
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Tecnologia</th>
+    <th width="620" align="left">Finalidade</th>
+  </tr>
+  <tr>
+    <td>React Native</td>
+    <td>Desenvolvimento da aplicação mobile</td>
+  </tr>
+  <tr>
+    <td>Expo</td>
+    <td>Ambiente de desenvolvimento e execução</td>
+  </tr>
+</table>
+
+<sub>
+  <strong>Referência:</strong>
+  <a href="https://www.figma.com/design/GWvPXwwgK6JtgXhwpccCFF/Prototipa%C3%A7%C3%A3o-PI-III---Aloya?node-id=34-2&t=KSWgbSVdmMgCFZVX-1">Protótipo da aplicação no Figma</a>
+</sub>
+
+### 4.2. Funcionalidades
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Módulo</th>
+    <th width="620" align="left">Funcionalidades</th>
+  </tr>
+  <tr>
+    <td>Conta</td>
+    <td>Cadastro, login e recuperação de senha</td>
+  </tr>
+  <tr>
+    <td>Ciclo menstrual</td>
+    <td>Registro e edição de menstruação, calendário, histórico e estimativas quando há dados suficientes</td>
+  </tr>
+  <tr>
+    <td>Diário e anticoncepcionais</td>
+    <td>Registros do dia a dia e gerenciamento dos anticoncepcionais</td>
+  </tr>
+  <tr>
+    <td>Rede de Apoio</td>
+    <td>Convites e gerenciamento de categorias de permissão</td>
+  </tr>
+</table>
+
+### 4.3. Instalação e execução
+
+**Etapa 1 — Configuração do ambiente**
+
+Com a API em execução, configure as seguintes variáveis no arquivo `frontend/.env`:
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Variável</th>
+    <th width="620" align="left">Descrição</th>
+  </tr>
+  <tr>
+    <td><code>EXPO_PUBLIC_API_URL</code></td>
+    <td>Endereço da API utilizada pela aplicação</td>
+  </tr>
+  <tr>
+    <td><code>EXPO_PUBLIC_ALLOW_HTTP_FOR_TESTING</code></td>
+    <td>Definir como <code>true</code> para testes com HTTP local</td>
+  </tr>
+</table>
+
+**Etapa 2 — Inicialização da aplicação**
+
+```bash
+cd frontend
+npm ci
+npm start
 ```
+
+**Etapa 3 — Acesso à aplicação**
+
+Escaneie o QR Code gerado utilizando o Expo Go compatível com o SDK do projeto.
+
+<sub>
+  <strong>Referências:</strong>
+  <a href="frontend/.env.example">Exemplo de configuração</a> ·
+  <a href="docs/frontend.md">Guia do frontend</a> ·
+  <a href="docs/telas-endpoints.md">Mapa de telas e endpoints</a>
+</sub>
+
+---
+
+<a id="organização-git"></a>
+
+## 05. Organização Git
+
+O desenvolvimento do projeto foi organizado em branches destinadas à implementação, integração e disponibilização das funcionalidades.
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Branch</th>
+    <th width="620" align="left">Responsabilidade</th>
+  </tr>
+  <tr>
+    <td>
+      <a href="https://github.com/astery-studio/aloya/tree/main">
+        <code>main</code>
+      </a>
+    </td>
+    <td>Versão estável do projeto, destinada à entrega</td>
+  </tr>
+  <tr>
+    <td>
+      <a href="https://github.com/astery-studio/aloya/tree/develop">
+        <code>develop</code>
+      </a>
+    </td>
+    <td>Integração das funcionalidades em desenvolvimento antes da entrega</td>
+  </tr>
+  <tr>
+    <td><code>feature/*</code> e <code>feat/*</code></td>
+    <td>Desenvolvimento de funcionalidades específicas</td>
+  </tr>
+</table>
+
+<sub>
+  <strong>Exemplos:</strong>
+  <code>feature/calendario</code> ·
+  <code>feat/fluxo-diario</code>
+</sub>
+
+---
+
+<a id="contribuições-individuais"></a>
+
+## 06. Contribuições individuais
+
+### 6.1. Carla Cristina Sousa Araújo
+
+**Product Owner (PO)**
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Área de atuação</th>
+    <th width="620" align="left">Contribuições</th>
+  </tr>
+  <tr>
+    <td><strong>Gestão e documentação</strong></td>
+    <td>
+      Atuação como Product Owner (PO)<br>
+      Elaboração da documentação do projeto
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Autenticação</strong></td>
+    <td>
+      <code>HU-001</code> — Criar conta<br>
+      <code>HU-002</code> — Realizar login<br>
+      <code>HU-003</code> — Recuperar senha
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Gerenciamento do ciclo menstrual</strong></td>
+    <td>
+      <code>HU-007</code> — Configurar parâmetros do ciclo<br>
+      <code>HU-008</code> — Adicionar registro de menstruação<br>
+      <code>HU-009</code> — Editar registro de menstruação<br>
+      <code>HU-010</code> — Remover registro de menstruação<br>
+      <code>HU-013</code> — Visualizar previsão e nível de confiabilidade
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Diário</strong></td>
+    <td>
+      <code>HU-014</code> — Criar registro no diário<br>
+      <code>HU-014.1</code> — Gerenciar categorias do diário<br>
+      <code>HU-015</code> — Editar registro no diário<br>
+      <code>HU-016</code> — Excluir registro no diário<br>
+      <code>HU-017</code> — Visualizar histórico do diário<br>
+      <code>HU-018</code> — Filtrar histórico do diário
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Anticoncepcionais</strong></td>
+    <td>
+      <code>HU-019</code> — Visualizar lista de anticoncepcionais cadastrados<br>
+      <code>HU-023</code> — Marcar uso do anticoncepcional
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Funcionalidades adicionais</strong></td>
+    <td>
+      Desenvolvimento da Home<br>
+      Desenvolvimento do sistema de notificações
+    </td>
+  </tr>
+</table>
+
+### 6.2. Kaylanne de Jesus Sousa Sátiro
+
+**UI/UX Designer**
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Área de atuação</th>
+    <th width="620" align="left">Contribuições</th>
+  </tr>
+  <tr>
+    <td><strong>Design e prototipação</strong></td>
+    <td>
+      Atuação como UI/UX Designer<br>
+      Desenvolvimento da identidade visual e do protótipo da aplicação
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Gerenciamento da conta</strong></td>
+    <td>
+      <code>HU-004</code> — Gerenciar configurações da conta<br>
+      <code>HU-005</code> — Excluir conta<br>
+      <code>HU-006</code> — Encerrar sessão (logout)
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Acompanhamento do ciclo menstrual</strong></td>
+    <td>
+      <code>HU-011</code> — Visualizar histórico de ciclos<br>
+      <code>HU-012</code> — Visualizar calendário e estado atual do ciclo
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Anticoncepcionais</strong></td>
+    <td>
+      <code>HU-021</code> — Editar anticoncepcional<br>
+      <code>HU-022</code> — Remover anticoncepcional
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Gerenciamento de permissões</strong></td>
+    <td>
+      <code>HU-025</code> — Visualizar lista de categorias de permissão<br>
+      <code>HU-026</code> — Editar permissões de uma categoria<br>
+      <code>HU-027</code> — Excluir categoria de permissão
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Rede de Apoio</strong></td>
+    <td>
+      <code>HU-028</code> — Convidar contato para a rede de apoio<br>
+      <code>HU-028.1</code> — Aceitar ou recusar convite de rede de apoio<br>
+      <code>HU-029</code> — Visualizar contatos da rede de apoio<br>
+      <code>HU-030</code> — Alterar vínculo de contato<br>
+      <code>HU-031</code> — Remover contato da rede de apoio
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Funcionalidades adicionais</strong></td>
+    <td>
+      <code>HU-039</code> — Ativar ou desativar modo escuro<br>
+      Desenvolvimento do calendário
+    </td>
+  </tr>
+</table>
+
+### 6.3. Contribuições conjuntas
+
+**Carla Cristina e Kaylanne Sátiro**
+
+<table width="100%">
+  <tr>
+    <th width="280" align="left">Área de atuação</th>
+    <th width="620" align="left">Contribuições</th>
+  </tr>
+  <tr>
+    <td><strong>Desenvolvimento</strong></td>
+    <td>Correções e ajustes de telas da aplicação</td>
+  </tr>
+  <tr>
+    <td><strong>Quality Assurance (QA)</strong></td>
+    <td>Atuação como QA durante todo o desenvolvimento do projeto</td>
+  </tr>
+  <tr>
+    <td><strong>Gerenciamento de projetos</strong></td>
+    <td>Atuação conjunta como Gerentes de Projeto</td>
+  </tr>
+</table>
+
+---
+
+<div align="center">
+
+  <strong>Astery Studio</strong><br>
+  <sub>Aloya · 2026.2</sub>
+
+</div>
